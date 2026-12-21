@@ -1,0 +1,35 @@
+{
+  "name": "aura",
+  "version": "1.0.0-beta.1",
+  "main": "main.cjs",
+  "scripts": {
+    "test": "node --experimental-sqlite --test test.cjs installer.test.cjs",
+    "dev": "npm start",
+    "build": "vite build --base=./",
+    "start": "swiftc vision.swift -o vision && npm run build && electron .",
+    "smoke": "node smoke.cjs",
+    "package": "swiftc vision.swift -o vision && npm run build && node pack.cjs",
+    "beta": "node beta-test.cjs",
+    "check": "npm test && npm run build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "Local desktop tutor for macOS",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/anton": "^5.3.1",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "vite": "^7.3.8"
+  }
+}

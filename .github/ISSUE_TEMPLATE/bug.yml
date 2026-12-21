@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible problem with the beta
+body:
+  - type: markdown
+    attributes:
+      value: Remove names, screen content, transcripts, secrets and private paths before posting.
+  - type: input
+    id: version
+    attributes:
+      label: AURA version, macOS version and Mac chip
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce using sample data
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true

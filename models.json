@@ -1,0 +1,32 @@
+[
+  {
+    "file": "model.gguf",
+    "size": 2019377376,
+    "sha": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff",
+    "url": "https://registry.ollama.ai/v2/library/llama3.2/blobs/sha256:dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+  },
+  {
+    "file": "whisper/config.json",
+    "size": 2370,
+    "sha": "b55496ac7940a7ae47d2c01eab40edfd8701feec1229d9cce3b40014383fb828",
+    "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/config.json"
+  },
+  {
+    "file": "whisper/model.bin",
+    "size": 483546902,
+    "sha": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+    "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/model.bin"
+  },
+  {
+    "file": "whisper/tokenizer.json",
+    "size": 2203239,
+    "sha": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+    "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/tokenizer.json"
+  },
+  {
+    "file": "whisper/vocabulary.txt",
+    "size": 459861,
+    "sha": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913",
+    "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/vocabulary.txt"
+  }
+]

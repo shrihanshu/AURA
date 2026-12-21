@@ -1,0 +1,3 @@
+# AURA · desktop field guide
+Warm paper #faf4ec / ink #302239 / mint #cde3d7 / apricot #ffb490. Anton display, DM Sans text, monospace instrument labels. 8px rhythm, 1px dividers, 44px controls. A floating folded iris turns from profile to aperture as the reader scrolls. Keep the same object between chapters. Remove movement for reduced motion. Use plum for focus, apricot for action. No ornamental cards. Keep sessions usable at narrow widths.
+Study: MotionSites Neural Studio reel (scale, fracture, palette cuts and pinned navigation), Motion scroll transforms, Aceternity sticky reveal, Magic UI progress, Raycast launcher, shadcn command, Linear and Vercel navigation, Mobbin, Awwwards and 21st public libraries. Original geometry and layouts.
