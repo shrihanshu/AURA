@@ -19,12 +19,19 @@ const redact = (s) =>
     "[hidden]",
   );
 function match(box, items) {
-  return items.find(
-    (b) =>
-      b.text === box.text &&
-      Math.abs(b.x - box.x) < 0.004 &&
-      Math.abs(b.y - box.y) < 0.004,
-  );
+  const same = items.filter((item) => item.text === box.text);
+  if (same.length !== 1) return;
+  const b = same[0];
+  for (const field of ["display", "width", "height", "window", "pid"]) {
+    if (!Number.isFinite(box[field]) || box[field] !== b[field]) return;
+  }
+  if (
+    Math.abs(b.x - box.x) * b.width <= 4 &&
+    Math.abs(b.y - box.y) * b.height <= 4 &&
+    Math.abs(b.w - box.w) * b.width <= 8 &&
+    Math.abs(b.h - box.h) * b.height <= 6
+  )
+    return b;
 }
 async function guide({ url, key }, model, q, rows, boxes, teach, memory) {
   const system =

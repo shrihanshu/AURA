@@ -1,0 +1,14 @@
+{
+  "workbench.startupEditor": "none",
+  "editor.fontSize": 36,
+  "editor.minimap.enabled": false,
+  "workbench.colorTheme": "Light Modern",
+  "telemetry.telemetryLevel": "off",
+  "update.mode": "none",
+  "workbench.tips.enabled": false,
+  "chat.disableAIFeatures": true,
+  "window.restoreWindows": "none",
+  "workbench.activityBar.location": "hidden",
+  "window.newWindowDimensions": "maximized",
+  "workbench.welcomePage.walkthroughs.openOnInstall": false
+}

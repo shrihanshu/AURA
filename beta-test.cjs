@@ -23,7 +23,7 @@ async function launch() {
   try {
     await w.getByText("Download models", { exact: true }).waitFor();
     await w.waitForTimeout(800);
-    await w.screenshot({ path: "docs/setup.png" });
+    await w.screenshot({ path: path.join(dir, "setup.png") });
     await w.getByText("Download models", { exact: true }).click();
     await w.waitForFunction(
       () => document.querySelector("progress")?.value > 0,
@@ -51,7 +51,7 @@ async function launch() {
     if (await w.locator("[role=alert]").count())
       throw Error(await w.locator("[role=alert]").innerText());
     console.log("verified all files");
-    await w.screenshot({ path: "docs/permissions.png" });
+    await w.screenshot({ path: path.join(dir, "permissions.png") });
     await w.locator(".instructions .primary").click();
     await w.fill(
       "textarea",

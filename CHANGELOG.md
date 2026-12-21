@@ -1,18 +1,19 @@
-# 1.0.0-beta.1
+# AURA 1.0.0 Beta 1
 
-First public beta candidate for Apple Silicon Macs running macOS 27.2 or newer.
+A local desktop tutor for Apple Silicon Macs running macOS 27.2 or later.
 
-- Download Llama and Whisper on first use with pause, restart and SHA-256 verification.
-- Ask questions locally, dictate prompts, highlight text on the primary display and confirm a single click.
-- Revisit sessions, replay steps and export Markdown.
-- Review optional permissions before your first session.
+## Install
 
-The Mac app is ad hoc signed and has no Apple notarization. See the installation guidance in README.md before downloading.
+1. Download **AURA-1.0.0-beta.1-macOS-arm64.zip** and its matching checksum below.
+2. Follow the [installation guide](https://github.com/shrihanshu/AURA#install). This beta is ad hoc signed and has no Apple notarization. Gatekeeper may block it.
+3. Select **Start a session** to download Llama and Whisper. Allow 2.7 GB of additional free space. After setup, chat and transcription run offline.
 
-### Before you install
+## Try it
 
-Download **AURA-1.0.0-beta.1-macOS-arm64.zip** and its SHA-256 file below. The app downloads about 2.51 GB from Ollama and Hugging Face after you review the terms. You can pause and resume. No separate runtime or API key is required.
+Ask about a visible label in a harmless document. AURA uses ScreenCaptureKit to read the primary display, highlights the label and requests approval for each click. It checks the window, process, display and label position again before sending the event.
 
-**Known issue:** Screen capture and label detection can be intermittent. Verify each target in a harmless document and allow time for applications to respond. Do not repeat a click if its outcome is uncertain.
+Screen context, dictation and Accessibility are optional. OCR can miss small text and the model can give incorrect advice. Let the app finish responding before taking another action. Avoid sensitive workflows.
 
-[Installation and privacy](https://github.com/shrihanshu/AURA#install) · [Validation details](https://github.com/shrihanshu/AURA/blob/main/VALIDATION.md) · [Report an issue](https://github.com/shrihanshu/AURA/issues/new/choose)
+[Privacy](https://github.com/shrihanshu/AURA/blob/main/PRIVACY.md) · [Test results](https://github.com/shrihanshu/AURA/blob/main/VALIDATION.md) · [Report a bug](https://github.com/shrihanshu/AURA/issues/new/choose)
+
+Built with Llama.

@@ -2,7 +2,6 @@ const {
   app,
   BrowserWindow,
   ipcMain,
-  desktopCapturer,
   screen,
   systemPreferences,
   dialog,
@@ -100,8 +99,9 @@ async function capture(restore = true) {
   const d = screen.getPrimaryDisplay();
   win.hide();
   try {
-    let shot;
-    for (const wait of [450, 700, 1200]) {
+    const unavailable =
+      "No screen image received. Wake the main display and check Screen Recording access for AURA.";
+    for (const wait of [350, 600, 1000]) {
       await delay(wait);
       const current = screen.getPrimaryDisplay();
       if (
@@ -110,47 +110,20 @@ async function capture(restore = true) {
         current.bounds.height !== d.bounds.height
       )
         throw Error("Display changed. Ask again on your main screen.");
-      const scale = Math.min(d.scaleFactor, 1920 / d.bounds.width);
-      const sources = await desktopCapturer.getSources({
-        types: ["screen"],
-        thumbnailSize: {
-          width: Math.round(d.bounds.width * scale),
-          height: Math.round(d.bounds.height * scale),
-        },
-      });
-      shot = sources.find((source) => source.display_id === String(d.id));
-      if (
-        !shot &&
-        sources.length === 1 &&
-        !sources[0].display_id &&
-        screen.getAllDisplays().length === 1
-      )
-        shot = sources[0];
-      if (
-        shot &&
-        !shot.thumbnail.isEmpty() &&
-        shot.thumbnail.getSize().width > 1
-      )
-        break;
-      shot = null;
+      const snapshot = await run(native, ["capture"], null, unavailable).catch(
+        () => null,
+      );
+      if (!snapshot) {
+        if (wait === 1000) throw Error(unavailable);
+        continue;
+      }
+      const boxes = JSON.parse(snapshot);
+      if (boxes.length)
+        return boxes.map((b) => ({ ...b, text: redact(b.text) }));
     }
-    if (!shot)
-      throw Error(
-        "No screen image received. Wake the main display and retry. If this continues, check Screen Recording permission and restart AURA.",
-      );
-    const boxes = JSON.parse(
-      await run(
-        native,
-        [],
-        shot.thumbnail.toPNG(),
-        "Screen recognition failed.",
-      ),
+    throw Error(
+      "No stable text found. Keep the target window visible on the primary display and retry.",
     );
-    if (!boxes.length)
-      throw Error(
-        "No readable text found. Open a window on your main display and retry.",
-      );
-    return boxes.map((b) => ({ ...b, text: redact(b.text) }));
   } finally {
     if (restore) win.show();
   }
@@ -175,8 +148,9 @@ async function action(click) {
   }
   try {
     const fresh = await capture(false);
+    const verified = match(b, fresh);
     if (
-      !match(b, fresh) ||
+      !verified ||
       fresh.filter((c) => c.text === b.text).length !== 1 ||
       Date.now() > b.expires
     )
@@ -188,11 +162,22 @@ async function action(click) {
       choices = [];
       await run(
         native,
-        [String(b.x * d.width), String(b.y * d.height)],
+        [
+          "click",
+          ...[
+            verified.x,
+            verified.y,
+            verified.display,
+            verified.width,
+            verified.height,
+            verified.window,
+            verified.pid,
+          ].map(String),
+        ],
         null,
-        "Click failed. Check Accessibility permission.",
+        "Click blocked. Recheck the window and Accessibility permission.",
       );
-      await delay(450);
+      await delay(1200);
     } else {
       overlay = new BrowserWindow({
         ...d,

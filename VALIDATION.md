@@ -4,19 +4,17 @@ Tested on an Apple Silicon Mac running macOS 27.2.1. This is an ad hoc signed pr
 
 ## Model setup and packaging
 
-- Eight unit tests cover conversation deletion, common redactions, changed labels, Range support and fallback, corruption, consent before repair, pause and retry.
+- Nine unit tests cover conversation deletion, common redactions, changed labels, window and process identity, Range support and fallback, corruption, consent before repair, pause and retry.
 - The packaged app started downloading from a clean profile. It paused a live transfer, quit and resumed after relaunch. To limit network use, the test seeded most of the two large files using local model copies. The hosts supplied their remaining bytes and the smaller files. All five SHA-256 checks passed. A complete uninterrupted 2.51 GB network transfer remains unverified.
 - The installed models answered a Git question and transcribed a short audio sample. A new process restored history, replay and theme controls.
 - The compressed app is approximately 191 MiB. Local strict deep signature checks passed before and after extraction. The archive contains no model weights.
 
 ## Desktop features
 
-Earlier hardware checks on this Mac used a disposable VS Code document, not a user project. The editor reported cursor movement from line 1 to the target phrase on line 7. A microphone test detected a calibration phrase played through the speakers. These checks predate the new download flow.
+The original thumbnail-based approach sometimes returned empty frames and missed labels. The release uses native ScreenCaptureKit images and Apple Vision. It rejects a target if the display, window, process, text or geometry no longer matches. The click helper rechecks window ownership at the point immediately before sending a single mouse-down and mouse-up pair.
 
-The click guard rejects moved or ambiguous labels. Reacquire the target if the screen changes. A successful macOS click cannot guarantee the receiving app performed the intended action. Never rely on automation for sensitive operations.
+- The controlled-window test located Practice Target, showed the overlay, cancelled one click, blocked a target moved 160 points and clicked the restored control. The button reported Success.
+- A separate Microsoft VS Code process used a disposable document and test extension. AURA recognized and highlighted three successive targets. VS Code reported cursor changes from line 1 to 7, then 5, then 7. The test waits for the actual editor selection instead of assuming an 800 ms response.
+- Tests simulate the confirmation choices inside the test process. They send real mouse events. A previous physical microphone check recognized a calibration phrase played through the Mac speakers. The current archive uses a recorded sample for transcription testing.
 
-## Final archive retest
-
-The beta retries empty display frames and rejects a change of display or geometry. The extracted final ZIP matched the GitHub asset digest. The isolated Electron window test was inconsistent. Some runs returned no frame, rejected a changed target or failed to recognize the label. Treat screen guidance as experimental.
-
-In a separate test with the final ZIP and VS Code, AURA recognized Practice Target and displayed an overlay on a 1440 × 900 display. Simulated cancellation blocked the action. After simulated approval, the 800 ms cursor assertion timed out on line 1. The editor extension subsequently logged line 7, character 19, the intended target. This confirms eventual cursor movement, not a reliable timing guarantee. Do not repeat a click merely because the target app is slow.
+OCR accuracy depends on the visible app, font and contrast. No result guarantees that another application completed a requested operation. Reacquire the target after changing windows. Do not repeat clicks on slow applications.
