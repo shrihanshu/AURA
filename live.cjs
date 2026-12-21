@@ -21,12 +21,16 @@ const { _electron } = require("playwright"),
         throw Error(JSON.stringify(state));
       await w.waitForTimeout(500);
     }
+    for (let i = 0; i < 120; i++) {
+      if ((await w.evaluate(() => window.aura("status"))).online) break;
+      await w.waitForTimeout(1000);
+    }
     console.log(
       await app.evaluate(
         async ({ BrowserWindow, screen, systemPreferences: s }) => {
           const d = screen.getPrimaryDisplay().bounds;
           const t = new BrowserWindow({
-            x:80,y:100,width:1100,height:620,
+            ...d,
             frame: false,
             alwaysOnTop: true,
             backgroundColor: "#ffffff",
@@ -34,10 +38,11 @@ const { _electron } = require("playwright"),
           await t.loadURL(
             "data:text/html," +
               encodeURIComponent(
-                '<body style="display:grid;place-items:center;margin:0;height:580px"><button style="font:44px Arial;padding:30px;background:white" onclick="this.textContent=\'Success\'">Practice Target</button>',
+                '<body style="display:grid;place-items:center;margin:0;height:100vh"><button style="font:44px Arial;padding:30px;background:white" onclick="this.textContent=\'Success\'">Practice Target</button>',
               ),
           );
           global.testWindow = t;
+          t.setAlwaysOnTop(true, "floating");
           t.show();
           t.focus();
           await t.webContents.executeJavaScript(
@@ -64,6 +69,7 @@ const { _electron } = require("playwright"),
     console.log("OCR:", label);
     assert.ok(label);
     assert.ok(await call("choose", label));
+    console.log("labels", r.options.length);
     const showing = call("show");
     showing.catch(console.error);
     await app.evaluate(async ({ BrowserWindow }) => {

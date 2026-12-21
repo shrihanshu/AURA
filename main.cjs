@@ -100,15 +100,43 @@ async function capture(restore = true) {
   const d = screen.getPrimaryDisplay();
   win.hide();
   try {
-    await delay(350);
-    const sources = await desktopCapturer.getSources({
-      types: ["screen"],
-      thumbnailSize: { width: 2400, height: 1600 },
-    });
-    const shot = sources.find((s) => s.display_id === String(d.id));
-    if (!shot || shot.thumbnail.isEmpty())
+    let shot;
+    for (const wait of [450, 700, 1200]) {
+      await delay(wait);
+      const current = screen.getPrimaryDisplay();
+      if (
+        current.id !== d.id ||
+        current.bounds.width !== d.bounds.width ||
+        current.bounds.height !== d.bounds.height
+      )
+        throw Error("Display changed. Ask again on your main screen.");
+      const scale = Math.min(d.scaleFactor, 1920 / d.bounds.width);
+      const sources = await desktopCapturer.getSources({
+        types: ["screen"],
+        thumbnailSize: {
+          width: Math.round(d.bounds.width * scale),
+          height: Math.round(d.bounds.height * scale),
+        },
+      });
+      shot = sources.find((source) => source.display_id === String(d.id));
+      if (
+        !shot &&
+        sources.length === 1 &&
+        !sources[0].display_id &&
+        screen.getAllDisplays().length === 1
+      )
+        shot = sources[0];
+      if (
+        shot &&
+        !shot.thumbnail.isEmpty() &&
+        shot.thumbnail.getSize().width > 1
+      )
+        break;
+      shot = null;
+    }
+    if (!shot)
       throw Error(
-        "Cannot read primary display. Check Screen Recording permission.",
+        "No screen image received. Wake the main display and retry. If this continues, check Screen Recording permission and restart AURA.",
       );
     const boxes = JSON.parse(
       await run(
