@@ -2,11 +2,11 @@
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: #faf4ec;
+  background: var(--paper);
   transition: background 0.5s;
 }
 .setup.complete {
-  background: #cde3d7;
+  background: #f8f7f3;
 }
 .setupnav,
 .modelrow,
@@ -40,16 +40,19 @@
   padding: 3vh 7vw 9vh;
 }
 .dial {
-  width: 100%;
-  max-height: 70vh;
+  width: min(100%, 66vh);
+  margin: auto;
+  text-align: center;
 }
-.spinning {
-  animation: spin 38s linear infinite;
+.dial strong {
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
 }
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+.setupnav {
+  border-bottom: 1px solid var(--line);
+}
+.instructions .eyebrow {
+  color: var(--accent);
 }
 .instructions {
   max-width: 510px;
@@ -85,7 +88,7 @@
   background: #dfd5ce;
 }
 .instructions progress::-webkit-progress-value {
-  background: #a74a2a;
+  background: var(--accent);
   transition: width 0.4s;
 }
 .instructions .primary {
@@ -112,7 +115,7 @@
     justify-items: center;
   }
   .dial {
-    max-height: 22vh;
+    width: min(42vw, 22vh);
   }
   .setupnav {
     padding: 10px 4vw;

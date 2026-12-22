@@ -308,7 +308,7 @@ else
       minWidth: 360,
       minHeight: 580,
       title: "AURA",
-      backgroundColor: "#faf4ec",
+      backgroundColor: "#e4e2dd",
       webPreferences: {
         preload: path.join(root, "preload.cjs"),
         sandbox: true,

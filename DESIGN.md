@@ -1,3 +1,6 @@
-# AURA · desktop field guide
-Warm paper #faf4ec / ink #302239 / mint #cde3d7 / apricot #ffb490. Anton display, DM Sans text, monospace instrument labels. 8px rhythm, 1px dividers, 44px controls. A floating folded iris turns from profile to aperture as the reader scrolls. Keep the same object between chapters. Remove movement for reduced motion. Use plum for focus, apricot for action. No ornamental cards. Keep sessions usable at narrow widths.
-Study: MotionSites Neural Studio reel (scale, fracture, palette cuts and pinned navigation), Motion scroll transforms, Aceternity sticky reveal, Magic UI progress, Raycast launcher, shadcn command, Linear and Vercel navigation, Mobbin, Awwwards and 21st public libraries. Original geometry and layouts.
+# AURA • Screen mentor
+The supplied AURA.png is the master. Its three dominant RGB colours are paper #e4e2dd, vermilion #c72a09 and white #ffffff. Use near-black #191916 for text and dark chapters. Keep the entire mark intact on paper. Use the white lettering as a monochrome mask in compact placements. The artwork has no embedded typeface information. Pair the tight, heavy lettering with variable DM Sans at 560 for display and 440 for reading, with small monospace figure labels.
+
+Use a 12-column editorial grid, 6vw margins, 8px spacing rhythm, hairline rules and 44px minimum primary controls. Reserve red for action, selection and the radial motif. Keep keyboard focus visible. Follow the masked type entrances of [Intelligent Performance](https://motionsites.ai/design/intelligent-performance) and the supplied ECHOID reference’s dark, edge-to-edge media direction. Keep the walkthrough scrollable and directly selectable. Disable drift, zoom and smooth scrolling for reduced motion.
+
+The tour combines a local session from the desktop client with its corresponding VS Code highlight and native approval dialog. Retake those frames when controls change. Never include an unrelated workspace or private history.

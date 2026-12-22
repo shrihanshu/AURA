@@ -9,61 +9,7 @@ import {
 } from "lucide-react";
 import "./setup.css";
 const api = window.aura;
-function Dial({ ratio, phase }) {
-  return (
-    <svg className="dial" viewBox="-190 -190 380 380" aria-hidden="true">
-      <circle
-        r="182"
-        stroke="currentColor"
-        strokeOpacity=".2"
-        fill="none"
-        strokeDasharray="1 7"
-      />
-      <g className={phase === "downloading" ? "spinning" : ""}>
-        {Array.from({ length: 104 }, (_, i) => {
-          const angle = (i / 104) * Math.PI * 2;
-          return (
-            <path
-              key={i}
-              d={`M 0 -65 Q 20 -96 3 ${-136 - 24 * Math.sin(angle * 3) - 10 * Math.cos(angle * 5)}`}
-              transform={`rotate(${(i * 360) / 104})`}
-              strokeWidth="4"
-              strokeLinecap="round"
-              fill="none"
-              stroke={
-                i < ratio * 104
-                  ? "#ad4829"
-                  : phase === "idle"
-                    ? ["#674354", "#935555", "#ce7255", "#e19169"][
-                        Math.floor(i / 26)
-                      ]
-                    : "#ad9d9c"
-              }
-            />
-          );
-        })}
-      </g>
-      {phase === "idle" ? (
-        <path
-          d="M0 -21v42m-16 -16 16 16 16 -16"
-          stroke="currentColor"
-          fill="none"
-          strokeWidth="4"
-        />
-      ) : (
-        <text
-          y="12"
-          textAnchor="middle"
-          fontFamily="Anton"
-          fontSize="32"
-          fill="currentColor"
-        >
-          {Math.floor(ratio * 100)}%
-        </text>
-      )}
-    </svg>
-  );
-}
+import { Disc, AppleMark } from "./Brand.jsx";
 export default function Setup({ back, enter }) {
   const [s, set] = useState(null),
     [issue, error] = useState(""),
@@ -118,10 +64,15 @@ export default function Setup({ back, enter }) {
         <button onClick={back}>
           <ArrowLeft size={17} /> Back
         </button>
-        <span>AURA / MACOS</span>
+        <span>
+          <AppleMark size={15} /> AURA / macOS
+        </span>
       </div>
       <div className="stage">
-        <Dial phase={phase} ratio={ratio} />
+        <div className="dial">
+          <Disc />
+          {(busy || paused) && <strong>{Math.floor(100 * ratio)}%</strong>}
+        </div>
         <div className="instructions">
           <div className="eyebrow">
             {ready ? "02 / 02   ·   Permissions" : "01 / 02   ·   Local models"}

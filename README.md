@@ -2,24 +2,24 @@
 
 **A desktop tutor for Apple Silicon Macs.** Ask about the window behind AURA, hear the answer and highlight the next control without leaving your work.
 
-[Download the beta](https://github.com/shrihanshu/AURA/releases/tag/v1.0.0-beta.1) · [Installation](#install) · [Privacy](PRIVACY.md) · [Test results](VALIDATION.md) · [Report a bug](https://github.com/shrihanshu/AURA/issues/new/choose)
+[Website](https://shrihanshu.github.io/AURA/) · [Download the beta](https://github.com/shrihanshu/AURA/releases/tag/v1.0.0-beta.2) · [Installation](#install) · [Privacy](PRIVACY.md) · [Test results](VALIDATION.md) · [Report a bug](https://github.com/shrihanshu/AURA/issues/new/choose)
 
-![AURA opening screen with a folded, multicolored iris](docs/home.png)
+![AURA opening screen with the red halftone logo](docs/home.png)
 
 ## Install
 
-**Apple Silicon · macOS 27.2 or newer · 191 MiB ZIP · 2.51 GB model download**
+**Apple Silicon · macOS 27.2 or newer · 2.51 GB model download**
 
 1. In [Releases](https://github.com/shrihanshu/AURA/releases), download the **macOS-arm64.zip** asset and its matching **.sha256** file. The automatic source archives are for developers.
 2. In Terminal, verify the download. Only proceed if the output ends in OK.
 
    ```sh
    cd ~/Downloads
-   shasum -a 256 -c AURA-1.0.0-beta.1-macOS-arm64.zip.sha256
+   shasum -a 256 -c AURA-1.0.0-beta.2-macOS-arm64.zip.sha256
    ```
 
 3. Extract the ZIP, move AURA.app to Applications and open it. **This beta is ad hoc signed and has no Apple notarization.** Gatekeeper may block it. Review [Apple's guidance](https://support.apple.com/en-us/102445) before deciding whether to allow this specific app. Never disable system protections. Stop if macOS reports malware or a damaged app.
-4. Select **Start a session**, review the model terms, then choose **Download models**. Allow 2.7 GB of free space beyond the extracted app. You can pause, quit, and resume. AURA checks the SHA-256 digest of each file before use.
+4. Select **Open AURA**, review the model terms, then choose **Download models**. Allow 2.7 GB of free space beyond the extracted app. You can pause, quit, and resume. AURA checks the SHA-256 digest of each file before use.
 
 ![First launch showing Llama and Whisper downloads](docs/setup.png)
 

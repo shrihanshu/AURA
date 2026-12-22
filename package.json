@@ -1,6 +1,6 @@
 {
   "name": "aura",
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0-beta.2",
   "main": "main.cjs",
   "scripts": {
     "test": "node --experimental-sqlite --test test.cjs installer.test.cjs",

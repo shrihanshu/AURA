@@ -1,15 +1,9 @@
 import Setup from "./Setup.jsx";
 import React, { useEffect, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
+import Intro from "./Intro.jsx";
+import { Mark, Disc } from "./Brand.jsx";
 import {
-  motion,
-  useScroll,
-  useTransform,
-  useReducedMotion,
-} from "motion/react";
-import {
-  ArrowUpRight,
-  ArrowDown,
   ArrowUp,
   Mic,
   Square,
@@ -29,130 +23,6 @@ import {
 } from "lucide-react";
 import "./style.css";
 const api = window.aura;
-function Brand({ home }) {
-  return (
-    <button className="brand" onClick={home}>
-      <svg width="36" height="36" viewBox="-21 -21 42 42" aria-hidden="true">
-        {Array.from({ length: 14 }, (_, i) => (
-          <ellipse
-            key={i}
-            cx="10"
-            rx="10"
-            ry="3"
-            transform={"rotate(" + (i * 360) / 14 + ")"}
-            fill="currentColor"
-          />
-        ))}
-      </svg>
-      AURA
-    </button>
-  );
-}
-function Intro({ enter }) {
-  const canvas = useRef(),
-    { scrollYProgress: p } = useScroll(),
-    reduced = useReducedMotion();
-  const bg = useTransform(
-    p,
-    [0, 0.33, 0.55, 0.86],
-    ["#faf4ec", "#faf4ec", "#cde3d7", "#302239"],
-  );
-  const x = useTransform(p, [0, 0.5, 1], ["0vw", "-44vw", "0vw"]);
-  const opacity = useTransform(p, [0, 0.53, 0.9], [1, 1, 0]);
-  const [fallback, setFallback] = useState(false);
-  useEffect(() => {
-    let dispose,
-      live = true;
-    import("./iris.js")
-      .then((m) => {
-        if (live) dispose = m.iris(canvas.current);
-      })
-      .catch(() => setFallback(true));
-    return () => {
-      live = false;
-      dispose?.();
-    };
-  }, []);
-  function go(i) {
-    window.scrollTo({
-      top: i * innerHeight,
-      behavior: reduced ? "instant" : "smooth",
-    });
-  }
-  const cta = (
-    <button className="primary" onClick={enter}>
-      Start a session <ArrowUpRight />
-    </button>
-  );
-  return (
-    <motion.main style={{ backgroundColor: bg }}>
-      <header>
-        <Brand home={() => go(0)} />
-        <nav>
-          <button onClick={() => go(1)}>How it works</button>
-          <button onClick={() => go(2)}>Privacy</button>
-        </nav>
-        <button className="outline" onClick={enter}>
-          Open AURA <ArrowUpRight size={16} />
-        </button>
-      </header>
-      <motion.div className="art" style={{ x: reduced ? 0 : x, opacity }}>
-        {fallback ? <div className="ring" /> : <canvas ref={canvas} />}
-      </motion.div>
-      <section>
-        <div>
-          <h1>
-            Learn by <br />
-            doing.
-          </h1>
-          <p>
-            AURA reads your screen and guides you through the next step, right
-            where you work.
-          </p>
-          {cta}
-        </div>
-        <button className="down" onClick={() => go(1)}>
-          <ArrowDown size={17} /> Scroll to explore
-        </button>
-        <small>01 / 03</small>
-      </section>
-      <section className="how">
-        <div>
-          <h2>
-            Side by <br />
-            side.
-          </h2>
-          <p>
-            Ask by voice or text. Turn on screen context to read the window
-            behind AURA. When a label matches, choose Show me to see it
-            highlighted.
-          </p>
-          <button className="outline" onClick={() => go(2)}>
-            What stays private? <ArrowDown size={16} />
-          </button>
-        </div>
-        <small>02 / 03</small>
-      </section>
-      <section className="last">
-        <div>
-          <h2>
-            On your Mac.
-            <br />
-            In your hands.
-          </h2>
-          <p>
-            Screen images stay in memory. Questions and answers are saved on
-            this Mac. Delete a session anytime. Every automated click needs your
-            approval.
-          </p>
-          {cta}
-        </div>
-        <small>03 / 03</small>
-      </section>
-      <motion.div className="progress" style={{ scaleX: p }} />
-    </motion.main>
-  );
-}
 function Tool({ name, on, click, children }) {
   return (
     <button aria-label={name} title={name} aria-pressed={on} onClick={click}>
@@ -176,6 +46,13 @@ function Studio({ home }) {
     [status, setStatus] = useState(null),
     [dark, setDark] = useState(localStorage.theme === "dark"),
     [replay, setReplay] = useState(0);
+  useEffect(() => {
+    const escape = (e) => {
+      if (e.key === "Escape") setSide(false);
+    };
+    window.addEventListener("keydown", escape);
+    return () => window.removeEventListener("keydown", escape);
+  }, []);
   const [options, setOptions] = useState([]);
   const end = useRef(),
     mic = useRef(),
@@ -299,7 +176,9 @@ function Studio({ home }) {
         <Tool name="Toggle history" click={() => setSide(!sidebar)}>
           <PanelLeft />
         </Tool>
-        <Brand home={() => !locked && home()} />
+        <button aria-label="AURA home" disabled={locked} onClick={home}>
+          <Mark />
+        </button>
         <span className="status">
           {status
             ? status.online
@@ -330,7 +209,7 @@ function Studio({ home }) {
               <Plus />
               New session
             </button>
-            <h4>History</h4>
+            <h4>Session history</h4>
             {!rows.length && <p>Your conversations will appear here.</p>}
             {[
               ...new Map(
@@ -353,7 +232,11 @@ function Studio({ home }) {
               ))}
           </aside>
         )}
-        <article>
+        <article
+          onPointerDown={() => {
+            if (innerWidth <= 800) setSide(false);
+          }}
+        >
           <div className="tools">
             <button disabled={locked} onClick={() => setTeach(!teach)}>
               {teach ? "Teach me" : "Direct answer"} ⇄
@@ -390,11 +273,8 @@ function Studio({ home }) {
           <div className="thread" aria-live="polite">
             {!current.length && !busy && (
               <div className="empty">
-                <h2>
-                  Where are
-                  <br />
-                  you stuck?
-                </h2>
+                <Disc />
+                <h2>Where are you stuck?</h2>
                 <p>
                   {teach
                     ? "Describe your goal for step-by-step guidance."
@@ -409,7 +289,7 @@ function Studio({ home }) {
               <div key={r.id} className="exchange">
                 <b>{r.q}</b>
                 <div className="by">
-                  AURA{" "}
+                  <Mark />
                   <Tool name="Read aloud" click={() => say(r.answer)}>
                     <Volume2 />
                   </Tool>
@@ -577,8 +457,8 @@ function App() {
   ) : (
     <Intro
       enter={() => {
-        scrollTo(0, 0);
-        set(api ? "setup" : true);
+        scrollTo({ top: 0, behavior: "instant" });
+        set("setup");
       }}
     />
   );

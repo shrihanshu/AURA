@@ -1,12 +1,14 @@
-# AURA 1.0.0 Beta 1
+# AURA 1.0.0 Beta 2
 
 A local desktop tutor for Apple Silicon Macs running macOS 27.2 or later.
 
+The redesigned app includes an interactive VS Code walkthrough, refreshed onboarding, and light and dark session views.
+
 ## Install
 
-1. Download **AURA-1.0.0-beta.1-macOS-arm64.zip** and its matching checksum below.
+1. Download **AURA-1.0.0-beta.2-macOS-arm64.zip** and its matching checksum below.
 2. Follow the [installation guide](https://github.com/shrihanshu/AURA#install). This beta is ad hoc signed and has no Apple notarization. Gatekeeper may block it.
-3. Select **Start a session** to download Llama and Whisper. Allow 2.7 GB of additional free space. After setup, chat and transcription run offline.
+3. Select **Open AURA** to download Llama and Whisper. Allow 2.7 GB of additional free space. After setup, chat and transcription run offline.
 
 ## Try it
 
